@@ -9,6 +9,8 @@ A fast, zero-dependency C++20 CLI tool for analyzing C++ build bottlenecks and c
 
 ![buildlens HTML Report Preview](docs/html-report-preview.png)
 
+> See the real-world **[`fmtlib/fmt` Case Study](docs/case-study-fmt.md)** (include-graph blast radius & GCC `-ftime-report` phase breakdown).
+
 ## Features
 
 - **Zero external dependencies:** Pure C++20 standard library; ships as a single native binary.
