@@ -2,6 +2,13 @@
 
 All notable changes to **buildlens** are documented in this file.
 
+## [0.5.0] - 2026-12-28
+
+### Added
+- Reusable composite GitHub Action (`action.yml`) supporting `analyze`, `diff` (with `fail-on-regression`), and `includes` modes across Linux, macOS, and Windows runners, with automatic PR comments and Job Summaries.
+- CMake `install()` targets plus Homebrew (`packaging/homebrew/buildlens.rb`), Scoop (`packaging/scoop/buildlens.json`), and vcpkg (`packaging/vcpkg/`) packaging manifests.
+- Full-height dark-mode HTML dashboard preview screenshot in `README.md`.
+
 ## [0.4.0] - 2026-12-24
 
 ### Added
