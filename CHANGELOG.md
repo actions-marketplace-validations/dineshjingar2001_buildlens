@@ -2,6 +2,14 @@
 
 All notable changes to **buildlens** are documented in this file.
 
+## [0.7.0] - 2026-12-28
+
+### Added
+- Sweep-line **Serial Bottleneck** analysis identifying targets running alone (parallelism == 1) and starving CPU cores, reported in text and JSON outputs.
+- **Perfetto / Chrome Tracing** timeline export (`--chrome-trace <file>`) with greedy worker-lane packing for `ui.perfetto.dev` and `chrome://tracing`.
+- Native GitHub Actions workflow annotations (`--format github`) emitting `::notice::` and `::warning::` commands in `analyze` and `diff` modes.
+- `packaging/sync_version.py` helper to keep Homebrew, Scoop, and vcpkg manifests synced with release `SHA256SUMS.txt`.
+
 ## [0.6.0] - 2026-12-28
 
 ### Added
