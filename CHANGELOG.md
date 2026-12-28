@@ -2,6 +2,14 @@
 
 All notable changes to **buildlens** are documented in this file.
 
+## [0.7.1] - 2026-12-28
+
+### Fixed
+- Automatic UTF-8 BOM stripping and UTF-16LE/BE decoding across all file parsers (`ninja_log_parser`, `time_trace_parser`, `compiler_report_parser`, and `include_graph`), fixing Windows PowerShell `>` / `2>` redirected MSVC `/Bt+` and GCC `-ftime-report` logs.
+
+### Documentation
+- Added real-world `fmtlib/fmt` case study (`docs/case-study-fmt.md`) with include-graph blast-radius HTML dashboard preview.
+
 ## [0.7.0] - 2026-12-28
 
 ### Added
