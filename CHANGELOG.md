@@ -2,6 +2,15 @@
 
 All notable changes to **buildlens** are documented in this file.
 
+## [0.6.0] - 2026-12-28
+
+### Added
+- Standalone dark-mode `--html <file>` dashboards for both `buildlens diff` (red/green regression & improvement bars) and `buildlens includes` (blast-radius & transitive-bloat bars).
+- Live GitHub Actions Marketplace badge in `README.md` (`buildlens-c-build-analyzer`).
+
+### Fixed
+- Shortened `action.yml` description under 125 characters for GitHub Actions Marketplace compliance.
+
 ## [0.5.0] - 2026-12-28
 
 ### Added
