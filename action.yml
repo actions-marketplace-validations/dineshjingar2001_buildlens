@@ -1,5 +1,5 @@
 name: 'buildlens C++ Build Analyzer'
-description: 'Analyze C++ build bottlenecks (.ninja_log, -ftime-trace, GCC/MSVC), include graphs, and post build-time regression diffs on PRs.'
+description: 'Analyze C++ build bottlenecks (Ninja, Clang, GCC, MSVC), include graphs, and post CI regression diffs on PRs.'
 author: 'dineshjingar2001'
 
 branding:
