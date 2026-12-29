@@ -2,6 +2,13 @@
 
 All notable changes to **buildlens** are documented in this file.
 
+## [0.8.0] - 2026-12-29
+
+### Added
+- `buildlens critical-path` subcommand: zero-dependency `build.ninja` DAG parser and cycle-safe longest-path analyzer computing the exact infinite-core minimum build time floor, with text, JSON, and standalone dark-mode `--html <file>` dashboard outputs.
+- Exposed `mode: critical-path` (with optional `ninja-path` and `log-path` inputs) in the reusable GitHub Action (`action.yml`).
+- Added runnable `examples/build.ninja` fixture and unit test suite #10 (10/10 passing).
+
 ## [0.7.1] - 2026-12-28
 
 ### Fixed

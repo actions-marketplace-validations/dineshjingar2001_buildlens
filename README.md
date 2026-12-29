@@ -125,7 +125,7 @@ Drop `buildlens` directly into any C++ GitHub Actions workflow to post build bot
 
 ```yaml
 - name: Check C++ build-time regressions
-  uses: dineshjingar2001/buildlens@v0.7.0
+  uses: dineshjingar2001/buildlens@v0.8.0
   with:
     mode: diff
     before-path: baseline/.ninja_log
