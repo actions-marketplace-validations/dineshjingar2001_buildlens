@@ -2,6 +2,16 @@
 
 All notable changes to **buildlens** are documented in this file.
 
+## [0.9.0] - 2026-12-29
+
+### Added
+- Repeatable `--filter <substr>` and `--exclude <substr>` flags across `analyze`, `diff`, and `includes` modes (plus comma-separated `filter` / `exclude` inputs in `action.yml`) for focusing on first-party code and excluding `third_party/` or `_deps/`.
+- Live 4-mode GitHub Action self-test (`analyze`, `diff`, `includes`, `critical-path`) in `.github/workflows/ci.yml`.
+- Unit test suite #11 (`PathFilter`, 11/11 suites passing).
+
+### Documentation
+- Added real-world `nlohmann/json` vs. `fmtlib/fmt` compile-time comparison case study (`docs/case-study-nlohmann-json.md`).
+
 ## [0.8.0] - 2026-12-29
 
 ### Added

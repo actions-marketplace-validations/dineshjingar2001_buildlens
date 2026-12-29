@@ -31,6 +31,14 @@ inputs:
     description: 'Number of top bottlenecks/regressions to display'
     required: false
     default: '10'
+  filter:
+    description: 'Comma-separated substrings to include (analyze, diff, includes modes)'
+    required: false
+    default: ''
+  exclude:
+    description: 'Comma-separated substrings to exclude (e.g. third_party,_deps)'
+    required: false
+    default: ''
   fail-on-regression:
     description: 'Fail with exit code 2 if wall-clock build time regresses by more than this percentage (diff mode only)'
     required: false
@@ -109,13 +117,29 @@ runs:
         BL_NINJA: ${{ inputs.ninja-path }}
         BL_LOG: ${{ inputs.log-path }}
         BL_TOP: ${{ inputs.top }}
+        BL_FILTER: ${{ inputs.filter }}
+        BL_EXCLUDE: ${{ inputs.exclude }}
         BL_FAIL_PCT: ${{ inputs.fail-on-regression }}
       run: |
         set +e
         REPORT_FILE="${RUNNER_TEMP}/buildlens_report.txt"
+        FILTER_ARGS=()
+        if [ -n "${BL_FILTER}" ]; then
+          IFS=',' read -ra _F <<< "${BL_FILTER}"
+          for pat in "${_F[@]}"; do
+            [ -n "${pat}" ] && FILTER_ARGS+=(--filter "${pat}")
+          done
+        fi
+        if [ -n "${BL_EXCLUDE}" ]; then
+          IFS=',' read -ra _E <<< "${BL_EXCLUDE}"
+          for pat in "${_E[@]}"; do
+            [ -n "${pat}" ] && FILTER_ARGS+=(--exclude "${pat}")
+          done
+        fi
+
         case "${BL_MODE}" in
           analyze)
-            buildlens "${BL_PATH}" --top "${BL_TOP}" > "${REPORT_FILE}" 2>&1
+            buildlens "${BL_PATH}" --top "${BL_TOP}" "${FILTER_ARGS[@]}" > "${REPORT_FILE}" 2>&1
             EXIT_CODE=$?
             ;;
           diff)
@@ -124,14 +148,14 @@ runs:
               exit 1
             fi
             if [ -n "${BL_FAIL_PCT}" ]; then
-              buildlens diff "${BL_BEFORE}" "${BL_PATH}" --top "${BL_TOP}" --fail-on-regression "${BL_FAIL_PCT}" > "${REPORT_FILE}" 2>&1
+              buildlens diff "${BL_BEFORE}" "${BL_PATH}" --top "${BL_TOP}" --fail-on-regression "${BL_FAIL_PCT}" "${FILTER_ARGS[@]}" > "${REPORT_FILE}" 2>&1
             else
-              buildlens diff "${BL_BEFORE}" "${BL_PATH}" --top "${BL_TOP}" > "${REPORT_FILE}" 2>&1
+              buildlens diff "${BL_BEFORE}" "${BL_PATH}" --top "${BL_TOP}" "${FILTER_ARGS[@]}" > "${REPORT_FILE}" 2>&1
             fi
             EXIT_CODE=$?
             ;;
           includes)
-            buildlens includes "${BL_PATH}" --top "${BL_TOP}" > "${REPORT_FILE}" 2>&1
+            buildlens includes "${BL_PATH}" --top "${BL_TOP}" "${FILTER_ARGS[@]}" > "${REPORT_FILE}" 2>&1
             EXIT_CODE=$?
             ;;
           critical-path)

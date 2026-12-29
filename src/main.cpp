@@ -18,7 +18,7 @@
 
 namespace {
 
-constexpr std::string_view kVersion = "0.8.0";
+constexpr std::string_view kVersion = "0.9.0";
 
 void print_usage() {
     std::cout
