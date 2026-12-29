@@ -2,6 +2,14 @@
 
 All notable changes to **buildlens** are documented in this file.
 
+## [1.0.0] - 2026-12-29
+
+### Added
+- Stable `v1.0.0` release of the zero-dependency C++20 CLI and GitHub Action (`analyze`, `diff`, `includes`, and `critical-path`).
+- RFC 4180 `--format csv` export across all four subcommands (`analyze`, `diff`, `includes`, and `critical-path`) for spreadsheet and BI dashboard ingestion.
+- `--fail-above-ms <N>` CI wall-clock budget gate in `analyze` and `critical-path` modes (exits with status code `2` when active build duration or critical-path floor exceeds `N` ms).
+- Unit test suite #12 (CSV formatters and CI budget threshold assertions; 12/12 suites passing).
+
 ## [0.9.0] - 2026-12-29
 
 ### Added

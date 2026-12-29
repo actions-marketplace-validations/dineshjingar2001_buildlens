@@ -92,7 +92,7 @@ cmake --install build
 ### Build directly with `g++` (no CMake required)
 
 ```bash
-g++ -std=c++20 -O2 -Iinclude src/ninja_log_parser.cpp src/time_trace_parser.cpp src/analyzer.cpp src/diff.cpp src/reporter.cpp src/main.cpp -o buildlens
+g++ -std=c++20 -O2 -Iinclude src/text_encoding.cpp src/ninja_log_parser.cpp src/time_trace_parser.cpp src/compiler_report_parser.cpp src/include_graph.cpp src/critical_path.cpp src/analyzer.cpp src/diff.cpp src/reporter.cpp src/main.cpp -o buildlens
 ```
 
 ## Usage
@@ -104,10 +104,12 @@ g++ -std=c++20 -O2 -Iinclude src/ninja_log_parser.cpp src/time_trace_parser.cpp 
 # Analyze a specific .ninja_log file and exclude third-party targets/headers
 ./buildlens ./build --top 15 --exclude third_party --exclude _deps
 
-# Export JSON, standalone HTML report, or Perfetto/Chrome trace timeline
+# Export JSON, CSV, standalone HTML report, or Perfetto/Chrome trace timeline
 ./buildlens ./examples --format json
+./buildlens ./examples --format csv
 ./buildlens ./examples --html report.html
 ./buildlens ./examples --chrome-trace timeline.json
+./buildlens ./examples --fail-above-ms 15000
 
 # Compare two builds and fail CI if wall-clock build time regresses by > 10%
 ./buildlens diff examples/sample.ninja_log examples/sample_after.ninja_log --fail-on-regression 10
@@ -125,7 +127,7 @@ Drop `buildlens` directly into any C++ GitHub Actions workflow to post build bot
 
 ```yaml
 - name: Check C++ build-time regressions
-  uses: dineshjingar2001/buildlens@v0.9.0
+  uses: dineshjingar2001/buildlens@v1.0.0
   with:
     mode: diff
     before-path: baseline/.ninja_log
