@@ -14,7 +14,7 @@ We benchmarked a 6-translation-unit C++20 microservice suite (`service_auth.cpp`
 | **GCC `phase opt and generate` (Back-End)** | **37.23s** | **700.0ms** | **`-98.1%` (`53.2x` reduction)** |
 | **GCC `callgraph functions expansion`** | **26.08s** | `< 650ms` | **`> 40x` reduction** |
 | **GCC `template instantiation`** | **9.60s** | **3.31s** | **`-65.5%`** |
-| **GCC `|overload resolution`** | **4.89s** | **1.68s** | **`-65.6%`** |
+| **GCC `overload resolution`** | **4.89s** | **1.68s** | **`-65.6%`** |
 | **GCC `phase parsing` (Front-End)** | **12.01s** | **6.09s** | **`-49.3%`** |
 | **One-Time `libspdlog` Build (7 `.cpp` files)** | `0s` | `23.95s` | **Breaks even at just 3 TUs!** |
 
