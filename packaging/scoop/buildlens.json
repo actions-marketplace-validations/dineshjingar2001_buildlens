@@ -1,12 +1,12 @@
 {
-    "version": "0.8.0",
+    "version": "0.9.0",
     "description": "Fast, zero-dependency C++20 CLI tool for analyzing C++ build bottlenecks, include graphs, and CI regressions.",
     "homepage": "https://github.com/dineshjingar2001/buildlens",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/dineshjingar2001/buildlens/releases/download/v0.8.0/buildlens-windows-x86_64.zip",
-            "hash": "60a186cce3ee6e14df2436dbdff1ea5eba880087d023793a450d20f40d5dd31c",
+            "url": "https://github.com/dineshjingar2001/buildlens/releases/download/v0.9.0/buildlens-windows-x86_64.zip",
+            "hash": "8c01232fbe469592768a62068dc19cfdb94e6c9dce5e9860e88ffbef81424740",
             "extract_dir": "buildlens-windows-x86_64"
         }
     },
